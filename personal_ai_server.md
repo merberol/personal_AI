@@ -9,17 +9,16 @@ Personal AI orchestration hub with hybrid local/cloud routing. A single interfac
 ```
 [You] → [Orchestrator/Router]
               ↓
+        [MCP Servers]        ← Tools/context gathering
+        [RAG/Vector DB]      ← Retrieve relevant docs
+              ↓
     ┌─────────┼─────────────┐
     ↓         ↓             ↓
 [Ollama]  [Claude API]  [Other APIs]
  Local     Complex       Specialized
- Fast      Reasoning     (Whisper, TTS, etc.)
+ Fast      Reasoning     (Whisper, TTS)
     ↓         ↓             ↓
     └─────────┴─────────────┘
-              ↓
-        [MCP Servers]
-        [RAG/Vector DB]
-        [Tool Integrations]
               ↓
          [Response]
 ```
